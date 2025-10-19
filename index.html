@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stock Trading Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>📊 Stock Trading Calculator</h1>
+      <div class="inputs">
+        <label>Total Trading Account (T):</label>
+        <input
+          type="number"
+          id="totalAccount"
+          placeholder="Enter total amount"
+        />
+
+        <label>Risk % (X): <span id="riskValue">1%</span></label>
+        <input type="range" id="riskPercent" min="1" max="10" value="1" />
+
+        <label>Risk to Reward Ratio (Y): <span id="rrValue">1x</span></label>
+        <input
+          type="range"
+          id="rrRatio"
+          min="1"
+          max="10"
+          value="1"
+          step="0.5"
+        />
+
+        <label>Number of Shares (N):</label>
+        <input
+          type="number"
+          id="numShares"
+          placeholder="Enter number of shares"
+        />
+
+        <label>Entry Price (A):</label>
+        <input type="number" id="entryPrice" placeholder="Enter entry price" />
+
+        <label>Exit Price (B):</label>
+        <input type="number" id="exitPrice" placeholder="Enter exit price" />
+
+        <label>Fixed Trade Size (Z):</label>
+        <input
+          type="number"
+          id="fixedSize"
+          placeholder="Enter fixed trade size"
+        />
+
+        <button onclick="calculate()">Calculate</button>
+        <button onclick="resetFields()">Reset</button>
+      </div>
+
+      <div class="results">
+        <h2>Results</h2>
+        <div class="result-item">
+          1️⃣ Stop Loss: <span id="stopLoss">-</span>
+        </div>
+        <div class="result-item">
+          2️⃣ Take Profit: <span id="takeProfit">-</span>
+        </div>
+        <div class="result-item">
+          3️⃣ Shares to Buy: <span id="sharesToBuy">-</span>
+        </div>
+        <div class="result-item">
+          4️⃣ Total Cost: <span id="totalCost">-</span>
+        </div>
+        <div class="result-item">
+          5️⃣ Shares for Fixed Trade Size: <span id="sharesForFixed">-</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

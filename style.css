@@ -1,0 +1,77 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, #e0f7fa, #f0f4c3);
+    color: #222;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+  }
+  
+  .container {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 600px;
+    margin-top: 40px;
+  }
+  
+  h1 {
+    text-align: center;
+    color: #00796b;
+    margin-bottom: 20px;
+  }
+  
+  .inputs label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+  }
+  
+  .inputs input[type="number"],
+  .inputs input[type="range"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+  
+  button {
+    margin-top: 15px;
+    margin-right: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #00796b;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  
+  button:hover {
+    background: #004d40;
+  }
+  
+  .results {
+    margin-top: 25px;
+    padding: 15px;
+    background: #f9fbe7;
+    border-radius: 10px;
+  }
+  
+  .result-item {
+    padding: 8px 0;
+    font-size: 1.1em;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .result-item span {
+    font-weight: bold;
+    color: #00796b;
+  }
+  
