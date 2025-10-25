@@ -20,8 +20,9 @@ function calculate() {
   const B = parseFloat(document.getElementById("exitPrice").value) || 0;
   const Z = parseFloat(document.getElementById("fixedSize").value) || 0;
 
-  const X = (T * Xpercent) / 100; // Risk amount
-  const Y = X * Yratio; // Reward amount
+  // Calculated risk and reward values
+  const X = (T * Xpercent) / 100;
+  const Y = X * Yratio;
 
   let stopLoss = "-";
   let takeProfit = "-";
@@ -29,12 +30,30 @@ function calculate() {
   let totalCost = "-";
   let sharesForFixed = "-";
 
-  if (A && N && X) stopLoss = (A - X / N).toFixed(2);
-  if (A && N && Y) takeProfit = (A + Y / N).toFixed(2);
-  if (A && B && X) sharesToBuy = (X / Math.abs(A - B)).toFixed(2);
-  if (sharesToBuy && A) totalCost = (sharesToBuy * A).toFixed(2);
-  if (Z && A) sharesForFixed = (Z / A).toFixed(2);
+  // 1️⃣ Stop Loss: B = (1.0112*A*N - X)/(0.9888*N)
+  if (A && N && X)
+    stopLoss = ((1.0112 * A * N - X) / (0.9888 * N)).toFixed(2);
 
+  // 2️⃣ Take Profit: B = (1.0112*A*N + Y)/(0.9888*N)
+  if (A && N && Y)
+    takeProfit = ((1.0112 * A * N + Y) / (0.9888 * N)).toFixed(2);
+
+  // 3️⃣ Shares to Buy: N = X / ((A + A*0.0112) - (B - B*0.0112))
+  if (A && B && X)
+    sharesToBuy = (
+      X /
+      ((A + A * 0.0112) - (B - B * 0.0112))
+    ).toFixed(2);
+
+  // 4️⃣ Total Cost: (sharesToBuy * A)
+  if (sharesToBuy && A)
+    totalCost = (sharesToBuy * A).toFixed(2);
+
+  // 5️⃣ Shares for Fixed Trade Size: (Z - Z*0.0112)/A
+  if (Z && A)
+    sharesForFixed = ((Z - Z * 0.0112) / A).toFixed(2);
+
+  // Display
   document.getElementById("stopLoss").textContent = stopLoss;
   document.getElementById("takeProfit").textContent = takeProfit;
   document.getElementById("sharesToBuy").textContent = sharesToBuy;
